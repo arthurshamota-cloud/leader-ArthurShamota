@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Артур Шамота — свадебный ведущий | Краснодар, Ростов, Ставрополь</title>
+    <meta charset="UTF-8">
+    <!-- PROTECTED: meta type -->
+    <meta name="type" value="app" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Артур Шамота — свадебный ведущий">
+    <meta property="og:description" content="Ведущий свадеб и мероприятий с опытом более 10 лет в Краснодарском крае, Ростовской области и Ставропольском крае.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg:#F6F2EC;
+            --bg-2:#EDE6DC;
+            --ink:#1E1B18;
+            --ink-2:#5E5750;
+            --muted:#948B80;
+            --line:#DDD4C8;
+            --accent:#A67C52;
+            --white:#FFFFFF;
+            --r:18px;
+            --serif:'Cormorant Garamond', Georgia, serif;
+            --sans:'Manrope', system-ui, sans-serif;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        html{scroll-behavior:smooth}
+        body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+        img{display:block;max-width:100%}
+        a{color:inherit;text-decoration:none}
+        button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+        .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+        section{padding:88px 0}
+        .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:600;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+        .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+        h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,9vw,60px);line-height:1.05;color:var(--ink);letter-spacing:-.01em}
+        h2 em{font-style:italic;color:var(--accent)}
+        .lead{color:var(--ink-2);margin-top:18px;max-width:520px;font-size:15.5px}
+
+        /* header */
+        .header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+        .header.scrolled{background:rgba(246,242,236,.94);backdrop-filter:blur(10px);border-color:var(--line)}
+        .header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+        .logo{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--white);transition:color .3s;letter-spacing:.02em}
+        .logo span{color:var(--accent)}
+        .header.scrolled .logo{color:var(--ink)}
+        .burger{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px}
+        .burger i{display:block;height:1.5px;background:var(--white);transition:.3s}
+        .burger i:nth-child(1){width:24px}.burger i:nth-child(2){width:16px}
+        .header.scrolled .burger i{background:var(--ink)}
+        .nav-desk{display:none;gap:32px;font-size:14px;color:var(--white)}
+        .header.scrolled .nav-desk{color:var(--ink)}
+        .nav-desk a{opacity:.85;transition:opacity .2s}
+        .nav-desk a:hover{opacity:1}
+
+        .menu{position:fixed;inset:0;background:var(--ink);z-index:60;display:flex;flex-direction:column;padding:22px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+        .menu.open{transform:none}
+        .menu-top{display:flex;justify-content:space-between;align-items:center;height:44px}
+        .menu-top .logo{color:var(--white)}
+        .menu-close{width:44px;height:44px;color:var(--white);font-size:22px}
+        .menu nav{margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;gap:6px}
+        .menu nav a{font-family:var(--serif);font-size:44px;color:var(--white);line-height:1.2;display:flex;align-items:baseline;gap:14px}
+        .menu nav a small{font-family:var(--sans);font-size:12px;color:var(--accent);letter-spacing:.1em}
+        .menu-foot{display:flex;gap:12px}
+        .menu-foot a{width:48px;height:48px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:grid;place-items:center;color:var(--white);font-size:18px}
+
+        /* hero */
+        .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 40px;color:var(--white);overflow:hidden}
+        .hero-bg{position:absolute;inset:0}
+        .hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zoom 14s ease-out forwards}
+        @keyframes zoom{to{transform:scale(1)}}
+        .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.35) 0%,rgba(20,17,14,.15) 35%,rgba(20,17,14,.85) 100%)}
+        .hero .wrap{position:relative;width:100%}
+        .hero-tag{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:18px}
+        .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(56px,16vw,120px);line-height:.92;letter-spacing:-.02em;color:var(--white)}
+        .hero h1 em{font-style:italic;font-weight:400;color:#E3C9A8}
+        .hero p{margin-top:20px;max-width:420px;color:rgba(255,255,255,.85);font-size:15.5px}
+        .hero-cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:100px;font-size:14px;font-weight:600;letter-spacing:.02em;transition:transform .2s,background .25s,color .25s}
+        .btn:active{transform:scale(.97)}
+        .btn-light{background:var(--white);color:var(--ink)}
+        .btn-light:hover{background:#E3C9A8}
+        .btn-ghost{border:1px solid rgba(255,255,255,.4);color:var(--white)}
+        .btn-ghost:hover{background:rgba(255,255,255,.1)}
+        .btn-dark{background:var(--ink);color:var(--white)}
+        .btn-dark:hover{background:var(--accent)}
+        .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid rgba(255,255,255,.2);padding-top:20px}
+        .hero-stats div b{display:block;font-family:var(--serif);font-size:34px;font-weight:500;line-height:1;color:var(--white)}
+        .hero-stats div span{font-size:11.5px;color:rgba(255,255,255,.7);line-height:1.35;display:block;margin-top:6px}
+
+        /* about */
+        .about-grid{display:grid;gap:40px}
+        .about-img{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+        .about-img img{width:100%;height:100%;object-fit:cover}
+        .about-badge{position:absolute;left:16px;bottom:16px;background:var(--bg);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px}
+        .about-badge i{color:var(--accent);font-size:20px}
+        .about-badge b{display:block;font-size:14px;color:var(--ink)}
+        .about-badge span{font-size:12px;color:var(--muted)}
+        .quote{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.3;color:var(--ink);margin-top:28px;padding-left:20px;border-left:1px solid var(--accent)}
+        .features{display:grid;gap:0;margin-top:32px;border-top:1px solid var(--line)}
+        .feature{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+        .feature i{color:var(--accent);font-size:16px;margin-top:4px;width:20px}
+        .feature b{display:block;font-weight:600;font-size:15px;color:var(--ink)}
+        .feature span{font-size:14px;color:var(--ink-2)}
+
+        /* gallery */
+        .gallery{background:var(--bg-2)}
+        .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+        .g-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-auto-flow:dense}
+        .g-item{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;cursor:zoom-in;background:var(--line)}
+        .g-item.wide{grid-column:span 2;aspect-ratio:16/10}
+        .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+        .g-item:hover img{transform:scale(1.04)}
+        .lightbox{position:fixed;inset:0;background:rgba(18,15,12,.96);z-index:80;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+        .lightbox.open{opacity:1;pointer-events:auto}
+        .lightbox img{max-width:92vw;max-height:78vh;border-radius:10px;object-fit:contain}
+        .lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:var(--white);display:grid;place-items:center;font-size:16px}
+        .lb-close{top:18px;right:18px}
+        .lb-prev{bottom:28px;left:calc(50% - 60px)}
+        .lb-next{bottom:28px;left:calc(50% + 12px)}
+        .lb-count{position:absolute;top:30px;left:22px;color:rgba(255,255,255,.7);font-size:13px;letter-spacing:.1em}
+
+        /* video */
+        .v-list{display:grid;gap:14px}
+        .v-card{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;cursor:pointer;background:var(--ink)}
+        .v-card img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:transform .6s,opacity .3s}
+        .v-card:hover img{transform:scale(1.04);opacity:.7}
+        .v-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(20,17,14,.8))}
+        .v-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;z-index:2;transition:transform .3s}
+        .v-play i{color:var(--ink);font-size:18px;margin-left:3px}
+        .v-card:hover .v-play{transform:translate(-50%,-50%) scale(1.08)}
+        .v-info{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;color:var(--white);display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+        .v-info b{font-family:var(--serif);font-size:24px;font-weight:500;display:block;line-height:1.1;color:var(--white)}
+        .v-info span{font-size:12px;color:rgba(255,255,255,.7)}
+        .v-dur{font-size:12px;padding:4px 10px;border:1px solid rgba(255,255,255,.3);border-radius:100px;color:var(--white);white-space:nowrap}
+        .v-modal{position:fixed;inset:0;background:rgba(18,15,12,.96);z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+        .v-modal.open{opacity:1;pointer-events:auto}
+        .v-modal video{width:100%;max-width:900px;max-height:80vh;border-radius:12px;background:#000}
+
+        /* packages */
+        .p-list{display:grid;gap:14px}
+        .pack{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:30px 24px;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+        .pack:hover{border-color:var(--accent)}
+        .pack.featured{background:var(--ink);border-color:var(--ink);color:var(--white)}
+        .pack-top{display:flex;justify-content:space-between;align-items:center}
+        .pack-name{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+        .pack.featured .pack-name{color:#E3C9A8}
+        .pack-tag{font-size:11px;padding:5px 12px;border-radius:100px;background:var(--accent);color:var(--white);font-weight:600}
+        .pack-price{font-family:var(--serif);font-size:48px;font-weight:500;line-height:1;margin-top:20px;color:var(--ink)}
+        .pack.featured .pack-price{color:var(--white)}
+        .pack-price small{font-family:var(--sans);font-size:14px;color:var(--muted);font-weight:400;margin-right:4px}
+        .pack-desc{font-size:14px;color:var(--ink-2);margin-top:10px}
+        .pack.featured .pack-desc{color:rgba(255,255,255,.65)}
+        .pack ul{list-style:none;margin:24px 0 28px;border-top:1px solid var(--line)}
+        .pack.featured ul{border-color:rgba(255,255,255,.12)}
+        .pack li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink)}
+        .pack.featured li{border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.9)}
+        .pack li i{color:var(--accent);font-size:13px;margin-top:5px}
+        .pack .btn{margin-top:auto;width:100%}
+        .pack .btn-outline{border:1px solid var(--ink);color:var(--ink)}
+        .pack .btn-outline:hover{background:var(--ink);color:var(--white)}
+        .pack.featured .btn{background:var(--white);color:var(--ink)}
+        .pack.featured .btn:hover{background:#E3C9A8}
+        .p-note{margin-top:22px;font-size:13.5px;color:var(--muted);display:flex;gap:10px}
+        .p-note i{color:var(--accent);margin-top:4px}
+
+        /* reviews */
+        .reviews{background:var(--bg-2)}
+        .r-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 8px;margin:0 -22px;scrollbar-width:none}
+        .r-track::-webkit-scrollbar{display:none}
+        .r-card{flex:0 0 86%;max-width:420px;scroll-snap-align:start;background:var(--bg);border-radius:var(--r);padding:28px 24px;display:flex;flex-direction:column}
+        .r-card .stars{color:var(--accent);font-size:12px;letter-spacing:3px}
+        .r-card p{font-family:var(--serif);font-size:21px;line-height:1.4;margin:16px 0 22px;color:var(--ink)}
+        .r-who{margin-top:auto;display:flex;align-items:center;gap:12px}
+        .r-who img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+        .r-who b{display:block;font-size:14px;color:var(--ink)}
+        .r-who span{font-size:12px;color:var(--muted)}
+
+        /* regions */
+        .regions-list{margin-top:36px;border-top:1px solid var(--line)}
+        .region{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
+        .region b{font-family:var(--serif);font-size:28px;font-weight:500;color:var(--ink);line-height:1.1}
+        .region span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+        .region i{color:var(--accent);font-size:14px}
+
+        /* contacts */
+        .contacts{background:var(--ink);color:var(--white)}
+        .contacts h2{color:var(--white)}
+        .contacts .lead{color:rgba(255,255,255,.65)}
+        .c-grid{display:grid;gap:40px;margin-top:40px}
+        .c-links{display:grid;gap:10px}
+        .c-link{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid rgba(255,255,255,.12);border-radius:16px;transition:border-color .25s,background .25s}
+        .c-link:hover{border-color:var(--accent);background:rgba(255,255,255,.03)}
+        .c-link .ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;color:#E3C9A8;font-size:17px;flex-shrink:0}
+        .c-link small{display:block;font-size:11.5px;color:rgba(255,255,255,.5);letter-spacing:.06em}
+        .c-link b{font-size:16px;font-weight:500;color:var(--white)}
+        .c-link .arr{margin-left:auto;color:rgba(255,255,255,.4);font-size:13px}
+        .form{background:var(--bg);border-radius:22px;padding:28px 22px;color:var(--ink)}
+        .form h3{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1.1;color:var(--ink)}
+        .form > p{font-size:14px;color:var(--ink-2);margin-top:8px}
+        .field{margin-top:18px}
+        .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;letter-spacing:.04em}
+        .field input,.field select{width:100%;height:52px;border:1px solid var(--line);border-radius:12px;background:var(--white);padding:0 16px;font-family:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .2s;appearance:none;-webkit-appearance:none}
+        .field input:focus,.field select:focus{border-color:var(--accent)}
+        .field.err input{border-color:#B5523B}
+        .sel{position:relative}
+        .sel i{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px;pointer-events:none}
+        .form .btn{width:100%;margin-top:22px}
+        .form-ok{display:none;text-align:center;padding:20px 0}
+        .form-ok .ok-ic{width:64px;height:64px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;margin:0 auto 18px;color:var(--accent);font-size:24px}
+        .form-ok p{font-size:14px;color:var(--ink-2);margin:10px 0 20px}
+        .form.done .form-body{display:none}
+        .form.done .form-ok{display:block}
+
+        footer{background:var(--ink);color:rgba(255,255,255,.45);font-size:12.5px;padding:28px 0 110px;border-top:1px solid rgba(255,255,255,.08)}
+        footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+        /* sticky mobile bar */
+        .m-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;gap:8px;padding:8px;background:rgba(30,27,24,.95);backdrop-filter:blur(10px);border-radius:100px;transform:translateY(140%);transition:transform .4s}
+        .m-bar.show{transform:none}
+        .m-bar a{height:48px;border-radius:100px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600}
+        .m-bar .mb-main{flex:1;background:var(--white);color:var(--ink)}
+        .m-bar .mb-ic{width:48px;background:rgba(255,255,255,.08);color:var(--white);font-size:18px}
+
+        .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+        .reveal.in{opacity:1;transform:none}
+
+        @media(min-width:760px){
+            section{padding:120px 0}
+            .wrap{padding:0 40px}
+            .g-grid{grid-template-columns:repeat(4,1fr)}
+            .v-list{grid-template-columns:1fr 1fr}
+            .v-list .v-card:first-child{grid-column:span 2;aspect-ratio:21/9}
+            .p-list{grid-template-columns:repeat(3,1fr)}
+            .r-card{flex-basis:380px}
+            .r-track{padding:0 40px 8px;margin:0 -40px}
+        }
+        @media(min-width:980px){
+            .burger{display:none}
+            .nav-desk{display:flex}
+            .about-grid{grid-template-columns:5fr 6fr;align-items:center;gap:80px}
+            .c-grid{grid-template-columns:1fr 1fr;align-items:start}
+            .m-bar{display:none}
+            footer{padding-bottom:28px}
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="wrap">
+            <a href="#top" class="logo">Артур<span>.</span>Шамота</a>
+            <nav class="nav-desk">
+                <a href="#about">Обо мне</a>
+                <a href="#photo">Фото</a>
+                <a href="#video">Видео</a>
+                <a href="#packages">Пакеты</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <button class="burger" id="burger" aria-label="Меню"><i></i><i></i></button>
+        </div>
+    </header>
+
+    <div class="menu" id="menu">
+        <div class="menu-top">
+            <span class="logo">Артур<span>.</span>Шамота</span>
+            <button class="menu-close" id="menuClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <nav>
+            <a href="#about"><small>01</small>Обо мне</a>
+            <a href="#photo"><small>02</small>Фото</a>
+            <a href="#video"><small>03</small>Видео</a>
+            <a href="#packages"><small>04</small>Пакеты</a>
+            <a href="#reviews"><small>05</small>Отзывы</a>
+            <a href="#contacts"><small>06</small>Контакты</a>
+        </nav>
+        <div class="menu-foot">
+            <a href="tel:+79000000000" aria-label="Позвонить"><i class="fa-solid fa-phone"></i></a>
+            <a href="https://wa.me/79000000000" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://t.me/arthur_shamota" target="_blank" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="https://vk.com/" target="_blank" aria-label="VK"><i class="fa-brands fa-vk"></i></a>
+        </div>
+    </div>
+
+    <section class="hero" id="top">
+        <div class="hero-bg"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80&auto=format&fit=crop" alt="Свадьба"></div>
+        <div class="wrap">
+            <div class="hero-tag">Ведущий свадеб и мероприятий</div>
+            <h1>Артур<br><em>Шамота</em></h1>
+            <p>Создаю атмосферу, в которой гости чувствуют себя своими, а пара — главными героями самого тёплого дня.</p>
+            <div class="hero-cta">
+                <a href="#contacts" class="btn btn-light">Узнать о дате <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#video" class="btn btn-ghost"><i class="fa-solid fa-play"></i> Видео</a>
+            </div>
+            <div class="hero-stats">
+                <div><b>10+</b><span>лет<br>опыта</span></div>
+                <div><b>600+</b><span>проведённых<br>свадеб</span></div>
+                <div><b>3</b><span>региона<br>юга России</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="wrap about-grid">
+            <div class="about-img reveal">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80&auto=format&fit=crop" alt="Артур Шамота">
+                <div class="about-badge">
+                    <i class="fa-solid fa-award"></i>
+                    <div><b>С 2014 года</b><span>в профессии</span></div>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="eyebrow">Обо мне</div>
+                <h2>Праздник без <em>шаблонов</em> и неловких конкурсов</h2>
+                <p class="lead">Более 10 лет я веду свадьбы, юбилеи и корпоративы на юге России. Каждый сценарий пишу под пару: вашу историю, ваших гостей и ваш характер.</p>
+                <div class="quote">«Лучшая свадьба — та, после которой гости говорят: будто побывали в кругу семьи».</div>
+                <div class="features">
+                    <div class="feature"><i class="fa-solid fa-pen-nib"></i><div><b>Индивидуальный сценарий</b><span>Никаких копий — только ваша история</span></div></div>
+                    <div class="feature"><i class="fa-solid fa-champagne-glasses"></i><div><b>Деликатный юмор</b><span>Весело для всех поколений, без пошлости</span></div></div>
+                    <div class="feature"><i class="fa-solid fa-people-group"></i><div><b>Проверенная команда</b><span>Диджей, фото, видео, декор — под ключ</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="photo">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <div>
+                    <div class="eyebrow">Фото</div>
+                    <h2>Моменты, <em>которые</em> остаются</h2>
+                </div>
+            </div>
+            <div class="g-grid" id="gGrid"></div>
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox">
+        <span class="lb-count" id="lbCount">1 / 8</span>
+        <button class="lb-btn lb-close" id="lbClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+        <img id="lbImg" src="" alt="">
+        <button class="lb-btn lb-prev" id="lbPrev" aria-label="Назад"><i class="fa-solid fa-arrow-left"></i></button>
+        <button class="lb-btn lb-next" id="lbNext" aria-label="Вперёд"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <section id="video">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <div>
+                    <div class="eyebrow">Видео</div>
+                    <h2>Посмотрите, <em>как</em> это бывает</h2>
+                    <p class="lead">Живые фрагменты со свадеб — лучше любых слов расскажут о моей работе.</p>
+                </div>
+            </div>
+            <div class="v-list">
+                <div class="v-card reveal" data-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1400&q=80&auto=format&fit=crop" alt="">
+                    <div class="v-play"><i class="fa-solid fa-play"></i></div>
+                    <div class="v-info"><div><b>Шоурил 2025</b><span>Лучшие моменты сезона</span></div><span class="v-dur">2:40</span></div>
+                </div>
+                <div class="v-card reveal" data-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=900&q=80&auto=format&fit=crop" alt="">
+                    <div class="v-play"><i class="fa-solid fa-play"></i></div>
+                    <div class="v-info"><div><b>Никита & Алина</b><span>Краснодар</span></div><span class="v-dur">1:15</span></div>
+                </div>
+                <div class="v-card reveal" data-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+                    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900&q=80&auto=format&fit=crop" alt="">
+                    <div class="v-play"><i class="fa-solid fa-play"></i></div>
+                    <div class="v-info"><div><b>Денис & Мария</b><span>Ростов-на-Дону</span></div><span class="v-dur">1:48</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="v-modal" id="vModal">
+        <button class="lb-btn lb-close" id="vClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+        <video id="vPlayer" controls playsinline></video>
+    </div>
+
+    <section id="packages" style="padding-top:0">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <div>
+                    <div class="eyebrow">Пакеты услуг</div>
+                    <h2>Выберите <em>свой</em> формат</h2>
+                </div>
+            </div>
+            <div class="p-list">
+                <div class="pack reveal">
+                    <div class="pack-top"><span class="pack-name">Камерный</span></div>
+                    <div class="pack-price"><small>от</small>35 000 ₽</div>
+                    <p class="pack-desc">Для небольшой свадьбы в кругу самых близких</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i>Ведение до 5 часов</li>
+                        <li><i class="fa-solid fa-check"></i>До 40 гостей</li>
+                        <li><i class="fa-solid fa-check"></i>Встреча и знакомство с парой</li>
+                        <li><i class="fa-solid fa-check"></i>Авторский сценарий</li>
+                    </ul>
+                    <a href="#contacts" class="btn btn-outline" data-pack="Камерный">Выбрать</a>
+                </div>
+                <div class="pack featured reveal">
+                    <div class="pack-top"><span class="pack-name">Классический</span><span class="pack-tag">Популярный</span></div>
+                    <div class="pack-price"><small>от</small>55 000 ₽</div>
+                    <p class="pack-desc">Полноценная свадьба с продуманной программой</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i>Ведение до 7 часов</li>
+                        <li><i class="fa-solid fa-check"></i>Диджей и звуковое оборудование</li>
+                        <li><i class="fa-solid fa-check"></i>Выездная регистрация</li>
+                        <li><i class="fa-solid fa-check"></i>2 встречи и анкета пары</li>
+                        <li><i class="fa-solid fa-check"></i>Интерактивы для гостей</li>
+                    </ul>
+                    <a href="#contacts" class="btn" data-pack="Классический">Выбрать</a>
+                </div>
+                <div class="pack reveal">
+                    <div class="pack-top"><span class="pack-name">Премиум</span></div>
+                    <div class="pack-price"><small>от</small>85 000 ₽</div>
+                    <p class="pack-desc">Свадьба под ключ с шоу-программой</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i>Ведение без ограничения времени</li>
+                        <li><i class="fa-solid fa-check"></i>Диджей, свет и звук</li>
+                        <li><i class="fa-solid fa-check"></i>Шоу-программа и артисты</li>
+                        <li><i class="fa-solid fa-check"></i>Координация всех подрядчиков</li>
+                        <li><i class="fa-solid fa-check"></i>Выезд в любой город региона</li>
+                    </ul>
+                    <a href="#contacts" class="btn btn-outline" data-pack="Премиум">Выбрать</a>
+                </div>
+            </div>
+            <p class="p-note reveal"><i class="fa-solid fa-circle-info"></i>Также веду юбилеи, корпоративы и выпускные. Стоимость рассчитывается индивидуально.</p>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <div>
+                    <div class="eyebrow">Отзывы</div>
+                    <h2>Говорят <em>пары</em></h2>
+                </div>
+            </div>
+            <div class="r-track">
+                <div class="r-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>Артур почувствовал каждого гостя. Даже самые стеснительные родственники танцевали до утра!</p>
+                    <div class="r-who"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80&auto=format&fit=crop" alt=""><div><b>Алина и Никита</b><span>Краснодар, 2025</span></div></div>
+                </div>
+                <div class="r-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>Никаких банальных конкурсов — тонко, стильно и очень душевно. Спасибо за наш идеальный день.</p>
+                    <div class="r-who"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&q=80&auto=format&fit=crop" alt=""><div><b>Мария и Денис</b><span>Ростов-на-Дону, 2024</span></div></div>
+                </div>
+                <div class="r-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>Взял на себя всю организацию в день свадьбы. Мы просто отдыхали и наслаждались праздником.</p>
+                    <div class="r-who"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&q=80&auto=format&fit=crop" alt=""><div><b>Ксения и Артём</b><span>Ставрополь, 2024</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="regions">
+        <div class="wrap">
+            <div class="reveal">
+                <div class="eyebrow">География</div>
+                <h2>Работаю <em>на юге</em> России</h2>
+            </div>
+            <div class="regions-list">
+                <div class="region reveal"><div><b>Краснодарский край</b><span>Краснодар, Сочи, Анапа, Геленджик, Новороссийск</span></div><i class="fa-solid fa-location-dot"></i></div>
+                <div class="region reveal"><div><b>Ростовская область</b><span>Ростов-на-Дону, Таганрог, Азов, Батайск</span></div><i class="fa-solid fa-location-dot"></i></div>
+                <div class="region reveal"><div><b>Ставропольский край</b><span>Ставрополь, Пятигорск, Кисловодск, Ессентуки</span></div><i class="fa-solid fa-location-dot"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacts" id="contacts">
+        <div class="wrap">
+            <div class="reveal">
+                <div class="eyebrow">Контакты</div>
+                <h2>Давайте <em>обсудим</em> ваш праздник</h2>
+                <p class="lead">Популярные даты разбирают за год. Напишите — проверю, свободен ли ваш день.</p>
+            </div>
+            <div class="c-grid">
+                <div class="c-links reveal">
+                    <a href="tel:+79000000000" class="c-link"><span class="ic"><i class="fa-solid fa-phone"></i></span><div><small>Телефон</small><b>+7 (900) 000-00-00</b></div><i class="fa-solid fa-arrow-right arr"></i></a>
+                    <a href="https://wa.me/79000000000" target="_blank" class="c-link"><span class="ic"><i class="fa-brands fa-whatsapp"></i></span><div><small>WhatsApp</small><b>Написать</b></div><i class="fa-solid fa-arrow-right arr"></i></a>
+                    <a href="https://t.me/arthur_shamota" target="_blank" class="c-link"><span class="ic"><i class="fa-brands fa-telegram"></i></span><div><small>Telegram</small><b>@arthur_shamota</b></div><i class="fa-solid fa-arrow-right arr"></i></a>
+                    <a href="https://vk.com/" target="_blank" class="c-link"><span class="ic"><i class="fa-brands fa-vk"></i></span><div><small>ВКонтакте</small><b>Фото и отзывы</b></div><i class="fa-solid fa-arrow-right arr"></i></a>
+                </div>
+                <form class="form reveal" id="form" novalidate>
+                    <div class="form-body">
+                        <h3>Проверить дату</h3>
+                        <p>Отвечу в течение часа</p>
+                        <div class="field"><label>Ваше имя</label><input type="text" id="fName" placeholder="Анна"></div>
+                        <div class="field"><label>Телефон</label><input type="tel" id="fPhone" placeholder="+7 (___) ___-__-__"></div>
+                        <div class="field"><label>Дата свадьбы</label><input type="date" id="fDate"></div>
+                        <div class="field"><label>Пакет</label>
+                            <div class="sel"><select id="fPack">
+                                <option>Ещё не решили</option>
+                                <option>Камерный</option>
+                                <option>Классический</option>
+                                <option>Премиум</option>
+                                <option>Другое мероприятие</option>
+                            </select><i class="fa-solid fa-chevron-down"></i></div>
+                        </div>
+                        <button type="submit" class="btn btn-dark">Отправить заявку <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="form-ok">
+                        <div class="ok-ic"><i class="fa-solid fa-check"></i></div>
+                        <h3>Спасибо!</h3>
+                        <p>Заявка принята. Чтобы ускорить ответ, отправьте её мне в WhatsApp.</p>
+                        <a href="#" id="waSend" target="_blank" class="btn btn-dark"><i class="fa-brands fa-whatsapp"></i> Отправить в WhatsApp</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            <span>© <span id="year"></span> Артур Шамота</span>
+            <span>Ведущий свадеб и мероприятий</span>
+        </div>
+    </footer>
+
+    <div class="m-bar" id="mBar">
+        <a href="#contacts" class="mb-main">Узнать о дате</a>
+        <a href="tel:+79000000000" class="mb-ic" aria-label="Позвонить"><i class="fa-solid fa-phone"></i></a>
+        <a href="https://wa.me/79000000000" target="_blank" class="mb-ic" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+
+    <script>
+        const photos = [
+            {src:'photo-1465495976277-4387d4b0b4c6', cls:'wide'},
+            {src:'photo-1522673607200-164d1b6ce486'},
+            {src:'photo-1606216794074-735e91aa2c92'},
+            {src:'photo-1583939003579-730e3918a45a'},
+            {src:'photo-1469371670807-013ccf25f16a'},
+            {src:'photo-1478146896981-b80fe463b330', cls:'wide'},
+            {src:'photo-1532712938310-34cb3982ef74'},
+            {src:'photo-1537633552985-df8429e8048b'}
+        ];
+        const url = (id,w)=>`https://images.unsplash.com/${id}?w=${w}&q=80&auto=format&fit=crop`;
+        const grid = document.getElementById('gGrid');
+        photos.forEach((p,i)=>{
+            const d=document.createElement('div');
+            d.className='g-item reveal '+(p.cls||'');
+            d.innerHTML=`<img loading="lazy" src="${url(p.src,800)}" alt="Свадьба ${i+1}">`;
+            d.onclick=()=>openLb(i);
+            grid.appendChild(d);
+        });
+
+        // lightbox
+        const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCount=document.getElementById('lbCount');
+        let cur=0;
+        function showLb(){lbImg.src=url(photos[cur].src,1600);lbCount.textContent=`${cur+1} / ${photos.length}`}
+        function openLb(i){cur=i;showLb();lb.classList.add('open');document.body.style.overflow='hidden'}
+        function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
+        const step=d=>{cur=(cur+d+photos.length)%photos.length;showLb()};
+        document.getElementById('lbClose').onclick=closeLb;
+        document.getElementById('lbPrev').onclick=()=>step(-1);
+        document.getElementById('lbNext').onclick=()=>step(1);
+        lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+        let tx=0;
+        lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+        lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1)});
+
+        // video
+        const vModal=document.getElementById('vModal'), vPlayer=document.getElementById('vPlayer');
+        document.querySelectorAll('.v-card').forEach(c=>c.onclick=()=>{
+            vPlayer.src=c.dataset.video;vModal.classList.add('open');document.body.style.overflow='hidden';vPlayer.play().catch(()=>{});
+        });
+        function closeV(){vPlayer.pause();vPlayer.removeAttribute('src');vPlayer.load();vModal.classList.remove('open');document.body.style.overflow=''}
+        document.getElementById('vClose').onclick=closeV;
+        vModal.addEventListener('click',e=>{if(e.target===vModal)closeV()});
+        document.addEventListener('keydown',e=>{
+            if(e.key==='Escape'){closeLb();closeV();menu.classList.remove('open')}
+            if(lb.classList.contains('open')){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
+        });
+
+        // menu
+        const menu=document.getElementById('menu');
+        document.getElementById('burger').onclick=()=>menu.classList.add('open');
+        document.getElementById('menuClose').onclick=()=>menu.classList.remove('open');
+        menu.querySelectorAll('nav a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+        // header & bar
+        const header=document.getElementById('header'), mBar=document.getElementById('mBar'), contacts=document.getElementById('contacts');
+        function onScroll(){
+            const y=window.scrollY;
+            header.classList.toggle('scrolled',y>40);
+            const cTop=contacts.getBoundingClientRect().top;
+            mBar.classList.toggle('show',y>window.innerHeight*.7 && cTop>window.innerHeight*.6);
+        }
+        window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+        // pack select
+        document.querySelectorAll('[data-pack]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('fPack').value=b.dataset.pack}));
+
+        // phone mask
+        const fPhone=document.getElementById('fPhone');
+        fPhone.addEventListener('input',()=>{
+            let v=fPhone.value.replace(/\D/g,'');
+            if(v.startsWith('8'))v='7'+v.slice(1);
+            if(!v.startsWith('7'))v='7'+v;
+            v=v.slice(0,11);
+            let r='+7';
+            if(v.length>1)r+=' ('+v.slice(1,4);
+            if(v.length>=4)r+=') '+v.slice(4,7);
+            if(v.length>=7)r+='-'+v.slice(7,9);
+            if(v.length>=9)r+='-'+v.slice(9,11);
+            fPhone.value=v.length<=1?'':r;
+        });
+
+        // form
+        const form=document.getElementById('form');
+        form.addEventListener('submit',e=>{
+            e.preventDefault();
+            const name=document.getElementById('fName'), date=document.getElementById('fDate'), pack=document.getElementById('fPack');
+            let ok=true;
+            [name,fPhone].forEach(f=>{
+                const bad=f===fPhone?f.value.replace(/\D/g,'').length<11:!f.value.trim();
+                f.parentElement.classList.toggle('err',bad);if(bad)ok=false;
+            });
+            if(!ok)return;
+            const d=date.value?new Date(date.value).toLocaleDateString('ru-RU'):'не выбрана';
+            const msg=`Здравствуйте, Артур! Меня зовут ${name.value.trim()}. Телефон: ${fPhone.value}. Дата: ${d}. Пакет: ${pack.value}. Хочу узнать, свободна ли дата.`;
+            document.getElementById('waSend').href='https://wa.me/79000000000?text='+encodeURIComponent(msg);
+            form.classList.add('done');
+        });
+        form.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>i.parentElement.classList.remove('err')));
+
+        // reveal
+        const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+        document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+        document.getElementById('year').textContent=new Date().getFullYear();
+    </script>
+</body>
+</html>
