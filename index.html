@@ -69,14 +69,14 @@
         .menu-foot a{width:48px;height:48px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:grid;place-items:center;color:var(--white);font-size:18px}
 
         /* hero */
-        .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 40px;color:var(--white);overflow:hidden}
-        .hero-bg{position:absolute;inset:0}
+        .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 64px;color:var(--white);overflow:hidden}
+        .hero-bg{position:absolute;inset:0;background:var(--ink)}
         .hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zoom 14s ease-out forwards}
         @keyframes zoom{to{transform:scale(1)}}
-        .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.35) 0%,rgba(20,17,14,.15) 35%,rgba(20,17,14,.85) 100%)}
+        .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,14,.78) 0%,rgba(20,17,14,.45) 42%,rgba(20,17,14,.2) 70%,rgba(20,17,14,.35) 100%),linear-gradient(180deg,rgba(20,17,14,.45) 0%,rgba(20,17,14,.1) 30%,rgba(20,17,14,.82) 100%)}
         .hero .wrap{position:relative;width:100%}
         .hero-tag{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:18px}
-        .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(56px,16vw,120px);line-height:.92;letter-spacing:-.02em;color:var(--white)}
+        .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(56px,16vw,120px);line-height:.92;letter-spacing:-.02em;color:var(--white);text-shadow:0 2px 40px rgba(0,0,0,.35)}
         .hero h1 em{font-style:italic;font-weight:400;color:#E3C9A8}
         .hero p{margin-top:20px;max-width:420px;color:rgba(255,255,255,.85);font-size:15.5px}
         .hero-cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
@@ -113,6 +113,7 @@
         .g-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-auto-flow:dense}
         .g-item{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;cursor:zoom-in;background:var(--line)}
         .g-item.wide{grid-column:span 2;aspect-ratio:16/10}
+        .g-item.full{grid-column:1/-1;aspect-ratio:21/9}
         .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
         .g-item:hover img{transform:scale(1.04)}
         .lightbox{position:fixed;inset:0;background:rgba(18,15,12,.96);z-index:80;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -248,9 +249,87 @@
             .m-bar{display:none}
             footer{padding-bottom:28px}
         }
+
+        /* ---------- плавный скролл и эффекты появления ---------- */
+        html.lenis,html.lenis body{height:auto}
+        .lenis.lenis-smooth{scroll-behavior:auto!important}
+        .lenis.lenis-stopped{overflow:hidden}
+        html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+        section{scroll-margin-top:76px}
+
+        .s-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;background:linear-gradient(90deg,var(--accent),#E3C9A8);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+
+        .hero-bg{will-change:transform}
+        .hero-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;color:rgba(255,255,255,.6);font-size:10px;letter-spacing:.22em;text-transform:uppercase;pointer-events:none;z-index:2}
+        .hero-hint i{font-size:12px;animation:hint 1.9s ease-in-out infinite}
+        @keyframes hint{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(6px);opacity:1}}
+
+        .g-grid .g-item,.p-list .pack,.v-list .v-card{transition-delay:calc(var(--i,0)*70ms)}
+
+        @media(hover:none){
+            .g-item:hover img,.v-card:hover img{transform:none}
+            .pack:hover{border-color:var(--line)}
+        }
+        @media(prefers-reduced-motion:reduce){
+            html{scroll-behavior:auto}
+            .reveal{opacity:1;transform:none;transition:none}
+            .hero-bg img{animation:none}
+            .hero-hint i{animation:none}
+        }
+
+        /* ---------- телефоны ---------- */
+        @media(max-width:759px){
+            section{padding:64px 0}
+            .wrap{padding:0 18px}
+            .eyebrow{margin-bottom:14px}
+            .lead{font-size:15px;margin-top:14px}
+            .hero{padding-bottom:70px}
+            .hero h1{font-size:clamp(46px,15vw,72px)}
+            .hero p{font-size:14.5px;margin-top:16px}
+            .hero-cta{margin-top:22px;gap:8px}
+            .btn{height:50px;padding:0 22px;font-size:13.5px}
+            .hero-stats{margin-top:26px;padding-top:16px;gap:10px}
+            .hero-stats div b{font-size:26px}
+            .hero-stats div span{font-size:10.5px;margin-top:4px}
+            .hero-hint{bottom:12px}
+            .menu{padding:18px}
+            .menu nav a{font-size:clamp(28px,9vw,40px);gap:10px}
+            .about-grid{gap:32px}
+            .quote{font-size:21px;padding-left:16px;margin-top:22px}
+            .feature{padding:15px 0}
+            .sec-head{margin-bottom:26px}
+            .g-grid{gap:8px}
+            .g-item{border-radius:12px}
+            .lightbox img{max-height:68vh;max-width:94vw}
+            .lb-btn{width:44px;height:44px;font-size:15px}
+            .lb-prev{left:calc(50% - 52px);bottom:22px}
+            .lb-next{left:calc(50% + 8px);bottom:22px}
+            .lb-count{top:20px;left:16px}
+            .v-info{left:16px;right:16px;bottom:14px}
+            .v-info b{font-size:20px}
+            .v-play{width:56px;height:56px}
+            .v-play i{font-size:15px}
+            .pack{padding:26px 20px;border-radius:18px}
+            .pack-price{font-size:42px}
+            .r-card{flex:0 0 88%;padding:24px 20px}
+            .r-card p{font-size:19px}
+            .region b{font-size:24px}
+            .c-link{padding:14px 15px;gap:13px}
+            .form{padding:24px 18px;border-radius:18px}
+            .form h3{font-size:26px}
+            .m-bar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}
+            footer{padding:24px 0 calc(104px + env(safe-area-inset-bottom))}
+        }
+        @media(max-width:374px){
+            .hero h1{font-size:clamp(40px,14vw,54px)}
+            .hero-stats div b{font-size:22px}
+            .menu nav a{font-size:clamp(24px,8.6vw,32px)}
+            .btn{padding:0 18px}
+        }
     </style>
 </head>
 <body>
+    <div class="s-progress" id="sProgress"></div>
     <header class="header" id="header">
         <div class="wrap">
             <a href="#top" class="logo">Артур<span>.</span>Шамота</a>
@@ -287,7 +366,7 @@
     </div>
 
     <section class="hero" id="top">
-        <div class="hero-bg"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80&auto=format&fit=crop" alt="Свадьба"></div>
+        <div class="hero-bg"><img src="assets/photos/first-kiss-full.jpg" alt="Артур Шамота на свадьбе"></div>
         <div class="wrap">
             <div class="hero-tag">Ведущий свадеб и мероприятий</div>
             <h1>Артур<br><em>Шамота</em></h1>
@@ -302,6 +381,7 @@
                 <div><b>3</b><span>региона<br>юга России</span></div>
             </div>
         </div>
+        <div class="hero-hint"><span>листайте</span><i class="fa-solid fa-arrow-down"></i></div>
     </section>
 
     <section id="about">
@@ -532,9 +612,46 @@
         <a href="https://wa.me/79000000000" target="_blank" class="mb-ic" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
     </div>
 
+    <script src="assets/js/lenis.min.js"></script>
     <script>
         // Куда отправлять заявки: URL Cloudflare Worker. Пусто = заявка уходит только в WhatsApp.
         const LEAD_ENDPOINT = 'https://lead-proxy.arthurshamota.workers.dev';
+
+        // ---------- плавный скролл ----------
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let lenis = null;
+        if (!reduceMotion && window.Lenis) {
+            lenis = new Lenis({
+                autoRaf: true,
+                lerp: 0.085,
+                wheelMultiplier: 1,
+                smoothWheel: true,
+                syncTouch: false,
+                overscroll: true
+            });
+            window.__lenis = lenis;
+        }
+        const lockScroll = (on) => {
+            document.body.style.overflow = on ? 'hidden' : '';
+            if (lenis) { on ? lenis.stop() : lenis.start(); }
+        };
+        // переход по якорям с поправкой на фиксированную шапку
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const href = a.getAttribute('href');
+                if (!href || href.length < 2) return;
+                const target = document.querySelector(href);
+                if (!target) return;
+                e.preventDefault();
+                const menuEl = document.getElementById('menu');
+                if (menuEl && menuEl.classList.contains('open')) { menuEl.classList.remove('open'); lockScroll(false); }
+                const offset = (document.getElementById('header')?.offsetHeight || 66) + 10;
+                const y = target.getBoundingClientRect().top + window.scrollY - offset;
+                if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+                else window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
+                history.replaceState(null, '', href);
+            });
+        });
 
         const photos = [
             {src:'assets/photos/first-kiss', alt:'Первый поцелуй молодожёнов'},
@@ -544,7 +661,7 @@
             {src:'assets/photos/bride-portrait', alt:'Портрет невесты у окна'},
             {src:'assets/photos/sparklers', alt:'Молодожёны с бенгальскими огнями'},
             {src:'assets/photos/rabbit-show', alt:'Молодожёны с артистами шоу'},
-            {src:'assets/photos/cake-cutting', alt:'Разрезание свадебного торта', cls:'wide'}
+            {src:'assets/photos/cake-cutting', alt:'Разрезание свадебного торта', cls:'full'}
         ];
         const thumb = (p)=>p.src+'.jpg';
         const big = (p)=>p.src+'-full.jpg';
@@ -552,6 +669,7 @@
         photos.forEach((p,i)=>{
             const d=document.createElement('div');
             d.className='g-item reveal '+(p.cls||'');
+            d.style.setProperty('--i',i);
             d.innerHTML=`<img loading="lazy" src="${thumb(p)}" alt="${p.alt}">`;
             d.onclick=()=>openLb(i);
             grid.appendChild(d);
@@ -561,8 +679,8 @@
         const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCount=document.getElementById('lbCount');
         let cur=0;
         function showLb(){lbImg.src=big(photos[cur]);lbImg.alt=photos[cur].alt;lbCount.textContent=`${cur+1} / ${photos.length}`}
-        function openLb(i){cur=i;showLb();lb.classList.add('open');document.body.style.overflow='hidden'}
-        function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
+        function openLb(i){cur=i;showLb();lb.classList.add('open');lockScroll(true)}
+        function closeLb(){lb.classList.remove('open');lockScroll(false)}
         const step=d=>{cur=(cur+d+photos.length)%photos.length;showLb()};
         document.getElementById('lbClose').onclick=closeLb;
         document.getElementById('lbPrev').onclick=()=>step(-1);
@@ -575,9 +693,9 @@
         // video
         const vModal=document.getElementById('vModal'), vPlayer=document.getElementById('vPlayer');
         document.querySelectorAll('.v-card').forEach(c=>c.onclick=()=>{
-            vPlayer.src=c.dataset.video;vModal.classList.add('open');document.body.style.overflow='hidden';vPlayer.play().catch(()=>{});
+            vPlayer.src=c.dataset.video;vModal.classList.add('open');lockScroll(true);vPlayer.play().catch(()=>{});
         });
-        function closeV(){vPlayer.pause();vPlayer.removeAttribute('src');vPlayer.load();vModal.classList.remove('open');document.body.style.overflow=''}
+        function closeV(){vPlayer.pause();vPlayer.removeAttribute('src');vPlayer.load();vModal.classList.remove('open');lockScroll(false)}
         document.getElementById('vClose').onclick=closeV;
         vModal.addEventListener('click',e=>{if(e.target===vModal)closeV()});
         document.addEventListener('keydown',e=>{
@@ -587,9 +705,9 @@
 
         // menu
         const menu=document.getElementById('menu');
-        document.getElementById('burger').onclick=()=>menu.classList.add('open');
-        document.getElementById('menuClose').onclick=()=>menu.classList.remove('open');
-        menu.querySelectorAll('nav a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+        document.getElementById('burger').onclick=()=>{menu.classList.add('open');lockScroll(true)};
+        document.getElementById('menuClose').onclick=()=>{menu.classList.remove('open');lockScroll(false)};
+        menu.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');lockScroll(false)});
 
         // header & bar
         const header=document.getElementById('header'), mBar=document.getElementById('mBar'), contacts=document.getElementById('contacts');
@@ -673,6 +791,28 @@
         document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
         document.getElementById('year').textContent=new Date().getFullYear();
+
+        // ---------- прогресс скролла и параллакс ----------
+        const bar=document.getElementById('sProgress'), heroBg=document.querySelector('.hero-bg');
+        let fxPending=false;
+        function updateFx(){
+            fxPending=false;
+            const y=window.scrollY||window.pageYOffset;
+            const max=document.documentElement.scrollHeight-window.innerHeight;
+            if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+            if(heroBg&&!reduceMotion&&y<window.innerHeight*1.6){
+                heroBg.style.transform='translate3d(0,'+(y*0.22).toFixed(1)+'px,0)';
+            }
+        }
+        function requestFx(){if(!fxPending){fxPending=true;requestAnimationFrame(updateFx)}}
+        addEventListener('scroll',requestFx,{passive:true});
+        addEventListener('resize',requestFx);
+        updateFx();
+
+        // ступенчатое появление карточек в сетках
+        document.querySelectorAll('.p-list,.v-list').forEach(g=>{
+            [].forEach.call(g.children,(c,i)=>c.style.setProperty('--i',i));
+        });
     </script>
 </body>
 </html>
