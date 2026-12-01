@@ -537,21 +537,22 @@
         const LEAD_ENDPOINT = 'https://lead-proxy.arthurshamota.workers.dev';
 
         const photos = [
-            {src:'photo-1465495976277-4387d4b0b4c6', cls:'wide'},
-            {src:'photo-1522673607200-164d1b6ce486'},
-            {src:'photo-1606216794074-735e91aa2c92'},
-            {src:'photo-1583939003579-730e3918a45a'},
-            {src:'photo-1469371670807-013ccf25f16a'},
-            {src:'photo-1478146896981-b80fe463b330', cls:'wide'},
-            {src:'photo-1532712938310-34cb3982ef74'},
-            {src:'photo-1537633552985-df8429e8048b'}
+            {src:'assets/photos/first-kiss', alt:'Первый поцелуй молодожёнов'},
+            {src:'assets/photos/bride-bedroom', alt:'Невеста в спальне перед сбором'},
+            {src:'assets/photos/bridesmaids', alt:'Невеста с подружками'},
+            {src:'assets/photos/host-plate', alt:'Ведущий с табличкой «Ты следующий»', cls:'wide'},
+            {src:'assets/photos/bride-portrait', alt:'Портрет невесты у окна'},
+            {src:'assets/photos/sparklers', alt:'Молодожёны с бенгальскими огнями'},
+            {src:'assets/photos/rabbit-show', alt:'Молодожёны с артистами шоу'},
+            {src:'assets/photos/cake-cutting', alt:'Разрезание свадебного торта', cls:'wide'}
         ];
-        const url = (id,w)=>`https://images.unsplash.com/${id}?w=${w}&q=80&auto=format&fit=crop`;
+        const thumb = (p)=>p.src+'.jpg';
+        const big = (p)=>p.src+'-full.jpg';
         const grid = document.getElementById('gGrid');
         photos.forEach((p,i)=>{
             const d=document.createElement('div');
             d.className='g-item reveal '+(p.cls||'');
-            d.innerHTML=`<img loading="lazy" src="${url(p.src,800)}" alt="Свадьба ${i+1}">`;
+            d.innerHTML=`<img loading="lazy" src="${thumb(p)}" alt="${p.alt}">`;
             d.onclick=()=>openLb(i);
             grid.appendChild(d);
         });
@@ -559,7 +560,7 @@
         // lightbox
         const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCount=document.getElementById('lbCount');
         let cur=0;
-        function showLb(){lbImg.src=url(photos[cur].src,1600);lbCount.textContent=`${cur+1} / ${photos.length}`}
+        function showLb(){lbImg.src=big(photos[cur]);lbImg.alt=photos[cur].alt;lbCount.textContent=`${cur+1} / ${photos.length}`}
         function openLb(i){cur=i;showLb();lb.classList.add('open');document.body.style.overflow='hidden'}
         function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
         const step=d=>{cur=(cur+d+photos.length)%photos.length;showLb()};
