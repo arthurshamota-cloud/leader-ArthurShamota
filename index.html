@@ -506,12 +506,12 @@
                                 <option>Другое мероприятие</option>
                             </select><i class="fa-solid fa-chevron-down"></i></div>
                         </div>
-                        <button type="submit" class="btn btn-dark">Отправить заявку <i class="fa-solid fa-arrow-right"></i></button>
+                        <button type="submit" class="btn btn-dark" id="fSend">Отправить заявку <i class="fa-solid fa-arrow-right"></i></button>
                     </div>
                     <div class="form-ok">
                         <div class="ok-ic"><i class="fa-solid fa-check"></i></div>
                         <h3>Спасибо!</h3>
-                        <p>Заявка принята. Чтобы ускорить ответ, отправьте её мне в WhatsApp.</p>
+                        <p id="okText">Заявка принята. Я свяжусь с вами в течение часа.</p>
                         <a href="#" id="waSend" target="_blank" class="btn btn-dark"><i class="fa-brands fa-whatsapp"></i> Отправить в WhatsApp</a>
                     </div>
                 </form>
@@ -620,7 +620,7 @@
 
         // form
         const form=document.getElementById('form');
-        form.addEventListener('submit',e=>{
+        form.addEventListener('submit',async e=>{
             e.preventDefault();
             const name=document.getElementById('fName'), date=document.getElementById('fDate'), pack=document.getElementById('fPack');
             let ok=true;
@@ -632,20 +632,37 @@
             const d=date.value?new Date(date.value).toLocaleDateString('ru-RU'):'не выбрана';
             const msg=`Здравствуйте, Артур! Меня зовут ${name.value.trim()}. Телефон: ${fPhone.value}. Дата: ${d}. Пакет: ${pack.value}. Хочу узнать, свободна ли дата.`;
             document.getElementById('waSend').href='https://wa.me/79000000000?text='+encodeURIComponent(msg);
+
+            const okText=document.getElementById('okText'), btn=document.getElementById('fSend');
+            let delivered=false;
             if(LEAD_ENDPOINT){
-                fetch(LEAD_ENDPOINT,{
-                    method:'POST',
-                    headers:{'Content-Type':'application/json'},
-                    keepalive:true,
-                    body:JSON.stringify({
-                        name:name.value.trim(),
-                        phone:fPhone.value,
-                        date:date.value,
-                        pack:pack.value,
-                        website:document.getElementById('fSite').value
-                    })
-                }).catch(()=>{});
+                const label=btn.innerHTML;
+                btn.disabled=true;btn.innerHTML='Отправляем…';
+                try{
+                    const ctl=new AbortController();
+                    const timer=setTimeout(()=>ctl.abort(),9000);
+                    const res=await fetch(LEAD_ENDPOINT,{
+                        method:'POST',
+                        headers:{'Content-Type':'application/json'},
+                        signal:ctl.signal,
+                        body:JSON.stringify({
+                            name:name.value.trim(),
+                            phone:fPhone.value,
+                            date:date.value,
+                            pack:pack.value,
+                            website:document.getElementById('fSite').value
+                        })
+                    });
+                    clearTimeout(timer);
+                    delivered=res.ok;
+                }catch(err){
+                    delivered=false;
+                }
+                btn.disabled=false;btn.innerHTML=label;
             }
+            okText.textContent=delivered
+                ?'Заявка принята. Я свяжусь с вами в течение часа.'
+                :'Автоматическая отправка не прошла. Напишите мне в WhatsApp — сообщение уже готово.';
             form.classList.add('done');
         });
         form.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>i.parentElement.classList.remove('err')));

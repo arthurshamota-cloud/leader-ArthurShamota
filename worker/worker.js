@@ -16,7 +16,7 @@ const TG_API = 'https://api.telegram.org';
 
 const hits = new Map(); // best-effort лимит в пределах одного изолята
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_HITS = 5;
+const MAX_HITS = 10;
 
 function corsHeaders(request, env) {
   const origin = request.headers.get('Origin') || '';
@@ -49,17 +49,19 @@ function moscowTime(date) {
   return fmt.format(date).replace(',', '');
 }
 
-function rateLimited(ip) {
+function isLimited(ip) {
   const now = Date.now();
   const list = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
-  if (list.length >= MAX_HITS) {
-    hits.set(ip, list);
-    return true;
-  }
+  hits.set(ip, list);
+  return list.length >= MAX_HITS;
+}
+
+function recordHit(ip) {
+  const now = Date.now();
+  const list = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
   list.push(now);
   hits.set(ip, list);
   if (hits.size > 5000) hits.clear();
-  return false;
 }
 
 export default {
@@ -77,7 +79,7 @@ export default {
     }
 
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-    if (rateLimited(ip)) return reply({ ok: false, error: 'too_many_requests' }, 429, cors);
+    if (isLimited(ip)) return reply({ ok: false, error: 'too_many_requests' }, 429, cors);
 
     let data;
     try {
@@ -146,6 +148,7 @@ export default {
       return reply({ ok: false, error: 'telegram_error', detail: detail.slice(0, 300) }, 502, cors);
     }
 
+    recordHit(ip);
     return reply({ ok: true }, 200, cors);
   },
 };
