@@ -95,7 +95,7 @@
         /* about */
         .about-grid{display:grid;gap:40px}
         .about-img{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
-        .about-img img{width:100%;height:100%;object-fit:cover}
+        .about-img img{width:100%;height:100%;object-fit:cover;object-position:50% 24%}
         .about-badge{position:absolute;left:16px;bottom:16px;background:var(--bg);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px}
         .about-badge i{color:var(--accent);font-size:20px}
         .about-badge b{display:block;font-size:14px;color:var(--ink)}
@@ -128,7 +128,7 @@
         /* video */
         .v-list{display:grid;gap:14px}
         .v-card{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;cursor:pointer;background:var(--ink)}
-        .v-card img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:transform .6s,opacity .3s}
+        .v-card img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;opacity:.8;transition:transform .6s,opacity .3s}
         .v-card:hover img{transform:scale(1.04);opacity:.7}
         .v-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(20,17,14,.8))}
         .v-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;z-index:2;transition:transform .3s}
@@ -178,6 +178,7 @@
         .r-card p{font-family:var(--serif);font-size:21px;line-height:1.4;margin:16px 0 22px;color:var(--ink)}
         .r-who{margin-top:auto;display:flex;align-items:center;gap:12px}
         .r-who img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+        .r-av{width:44px;height:44px;border-radius:50%;background:var(--bg-2);color:var(--accent);display:grid;place-items:center;font-family:var(--serif);font-size:15px;flex-shrink:0;letter-spacing:.02em}
         .r-who b{display:block;font-size:14px;color:var(--ink)}
         .r-who span{font-size:12px;color:var(--muted)}
 
@@ -387,7 +388,7 @@
     <section id="about">
         <div class="wrap about-grid">
             <div class="about-img reveal">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80&auto=format&fit=crop" alt="Артур Шамота">
+                <img src="assets/photos/host-plate-full.jpg" alt="Артур Шамота на свадьбе">
                 <div class="about-badge">
                     <i class="fa-solid fa-award"></i>
                     <div><b>С 2014 года</b><span>в профессии</span></div>
@@ -438,17 +439,17 @@
             </div>
             <div class="v-list">
                 <div class="v-card reveal" data-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
-                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1400&q=80&auto=format&fit=crop" alt="">
+                    <img src="assets/photos/host-plate-full.jpg" alt="Артур Шамота ведёт свадьбу">
                     <div class="v-play"><i class="fa-solid fa-play"></i></div>
                     <div class="v-info"><div><b>Шоурил 2025</b><span>Лучшие моменты сезона</span></div><span class="v-dur">2:40</span></div>
                 </div>
                 <div class="v-card reveal" data-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
-                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=900&q=80&auto=format&fit=crop" alt="">
+                    <img src="assets/photos/rabbit-show-full.jpg" alt="Молодожёны с артистами">
                     <div class="v-play"><i class="fa-solid fa-play"></i></div>
                     <div class="v-info"><div><b>Никита & Алина</b><span>Краснодар</span></div><span class="v-dur">1:15</span></div>
                 </div>
                 <div class="v-card reveal" data-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
-                    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900&q=80&auto=format&fit=crop" alt="">
+                    <img src="assets/photos/sparklers-full.jpg" alt="Свадьба вечером">
                     <div class="v-play"><i class="fa-solid fa-play"></i></div>
                     <div class="v-info"><div><b>Денис & Мария</b><span>Ростов-на-Дону</span></div><span class="v-dur">1:48</span></div>
                 </div>
@@ -525,17 +526,17 @@
                 <div class="r-card">
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <p>Артур почувствовал каждого гостя. Даже самые стеснительные родственники танцевали до утра!</p>
-                    <div class="r-who"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80&auto=format&fit=crop" alt=""><div><b>Алина и Никита</b><span>Краснодар, 2025</span></div></div>
+                    <div class="r-who"><span class="r-av" aria-hidden="true">А&amp;Н</span><div><b>Алина и Никита</b><span>Краснодар, 2025</span></div></div>
                 </div>
                 <div class="r-card">
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <p>Никаких банальных конкурсов — тонко, стильно и очень душевно. Спасибо за наш идеальный день.</p>
-                    <div class="r-who"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&q=80&auto=format&fit=crop" alt=""><div><b>Мария и Денис</b><span>Ростов-на-Дону, 2024</span></div></div>
+                    <div class="r-who"><span class="r-av" aria-hidden="true">М&amp;Д</span><div><b>Мария и Денис</b><span>Ростов-на-Дону, 2024</span></div></div>
                 </div>
                 <div class="r-card">
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <p>Взял на себя всю организацию в день свадьбы. Мы просто отдыхали и наслаждались праздником.</p>
-                    <div class="r-who"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&q=80&auto=format&fit=crop" alt=""><div><b>Ксения и Артём</b><span>Ставрополь, 2024</span></div></div>
+                    <div class="r-who"><span class="r-av" aria-hidden="true">К&amp;А</span><div><b>Ксения и Артём</b><span>Ставрополь, 2024</span></div></div>
                 </div>
             </div>
         </div>
