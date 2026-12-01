@@ -215,6 +215,7 @@
         .form-ok p{font-size:14px;color:var(--ink-2);margin:10px 0 20px}
         .form.done .form-body{display:none}
         .form.done .form-ok{display:block}
+        .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0;pointer-events:none}
 
         footer{background:var(--ink);color:rgba(255,255,255,.45);font-size:12.5px;padding:28px 0 110px;border-top:1px solid rgba(255,255,255,.08)}
         footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -489,6 +490,7 @@
                     <a href="https://vk.com/" target="_blank" class="c-link"><span class="ic"><i class="fa-brands fa-vk"></i></span><div><small>ВКонтакте</small><b>Фото и отзывы</b></div><i class="fa-solid fa-arrow-right arr"></i></a>
                 </div>
                 <form class="form reveal" id="form" novalidate>
+                    <input type="text" id="fSite" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <div class="form-body">
                         <h3>Проверить дату</h3>
                         <p>Отвечу в течение часа</p>
@@ -531,6 +533,9 @@
     </div>
 
     <script>
+        // Куда отправлять заявки: URL Cloudflare Worker. Пусто = заявка уходит только в WhatsApp.
+        const LEAD_ENDPOINT = 'https://lead-proxy.arthurshamota.workers.dev';
+
         const photos = [
             {src:'photo-1465495976277-4387d4b0b4c6', cls:'wide'},
             {src:'photo-1522673607200-164d1b6ce486'},
@@ -627,6 +632,20 @@
             const d=date.value?new Date(date.value).toLocaleDateString('ru-RU'):'не выбрана';
             const msg=`Здравствуйте, Артур! Меня зовут ${name.value.trim()}. Телефон: ${fPhone.value}. Дата: ${d}. Пакет: ${pack.value}. Хочу узнать, свободна ли дата.`;
             document.getElementById('waSend').href='https://wa.me/79000000000?text='+encodeURIComponent(msg);
+            if(LEAD_ENDPOINT){
+                fetch(LEAD_ENDPOINT,{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    keepalive:true,
+                    body:JSON.stringify({
+                        name:name.value.trim(),
+                        phone:fPhone.value,
+                        date:date.value,
+                        pack:pack.value,
+                        website:document.getElementById('fSite').value
+                    })
+                }).catch(()=>{});
+            }
             form.classList.add('done');
         });
         form.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>i.parentElement.classList.remove('err')));
